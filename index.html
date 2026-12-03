@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Solar 3D — Computação Gráfica</title>
+
+  <!-- Folha de estilos da interface minimalista e do canvas em tela cheia -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!--
+    Importação da biblioteca Three.js e do módulo OrbitControls via CDN.
+    O uso de scripts clássicos (UMD) garante compatibilidade tanto ao abrir
+    o arquivo index.html diretamente (protocolo file://) quanto em um servidor HTTP local,
+    sem depender de ferramentas de build ou bundlers.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" defer></script>
+
+  <!-- Lógica principal da cena 3D e da simulação -->
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!--
+    Contêiner onde o WebGLRenderer do Three.js inserirá o elemento <canvas>
+    responsável pela renderização em tempo real do Sistema Solar 3D.
+  -->
+  <main id="canvas-container" aria-label="Cena 3D interativa do Sistema Solar"></main>
+
+  <!-- Painel flutuante minimalista no canto superior direito -->
+  <aside id="painel-controle" class="painel-flutuante" aria-label="Controles da simulação">
+    <header class="painel-cabecalho">
+      <div>
+        <h1>Sistema Solar 3D</h1>
+        <p class="subtitulo">Computação Gráfica · Three.js</p>
+      </div>
+      <button
+        id="btn-recolher"
+        class="btn-icone"
+        type="button"
+        title="Recolher ou expandir painel"
+        aria-expanded="true"
+        aria-controls="painel-conteudo"
+      >
+        −
+      </button>
+    </header>
+
+    <div id="painel-conteudo" class="painel-conteudo">
+      <!-- Controle de velocidade orbital da simulação -->
+      <section class="grupo-controle">
+        <div class="linha-label">
+          <label for="slider-velocidade">Velocidade</label>
+          <span id="valor-velocidade" class="badge">1.0x</span>
+        </div>
+        <input
+          id="slider-velocidade"
+          type="range"
+          min="0"
+          max="4"
+          step="0.1"
+          value="1"
+        />
+      </section>
+
+      <!-- Botão para pausar ou retomar a animação -->
+      <section class="grupo-controle">
+        <button id="btn-pausar" class="btn-primario" type="button">
+          Pausar Simulação
+        </button>
+      </section>
+
+      <!-- Botões de foco automático da câmera em cada corpo celeste -->
+      <section class="grupo-controle">
+        <span class="label-secao">Focar Câmera</span>
+        <div id="lista-focos" class="grade-focos">
+          <button class="btn-foco ativo" type="button" data-alvo="geral">Visão Geral</button>
+          <button class="btn-foco" type="button" data-alvo="sol">Sol</button>
+          <button class="btn-foco" type="button" data-alvo="mercurio">Mercúrio</button>
+          <button class="btn-foco" type="button" data-alvo="venus">Vênus</button>
+          <button class="btn-foco" type="button" data-alvo="terra">Terra</button>
+          <button class="btn-foco" type="button" data-alvo="lua">Lua</button>
+          <button class="btn-foco" type="button" data-alvo="marte">Marte</button>
+          <button class="btn-foco" type="button" data-alvo="jupiter">Júpiter</button>
+          <button class="btn-foco" type="button" data-alvo="saturno">Saturno</button>
+        </div>
+      </section>
+
+      <!-- Informações rápidas sobre o astro atualmente focado -->
+      <footer id="info-astro" class="info-astro">
+        <strong>Visão Geral:</strong> Sistema completo em perspectiva.
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Dica discreta de navegação do mouse no canto inferior esquerdo -->
+  <div class="dica-controles" aria-hidden="true">
+    Arrastar: rotacionar · Scroll: zoom · Botão direito: mover
+  </div>
+</body>
+</html>
